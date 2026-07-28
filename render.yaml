@@ -1,0 +1,44 @@
+services:
+  - type: web
+    name: stars-bot
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    plan: free
+    envVars:
+      - key: BOT_TOKEN
+        value: 123456:AAAA-your-telegram-bot-token
+      - key: ADMIN_ID
+        value: 123456789
+      - key: WEBHOOK_BASE_URL
+        value: https://stars-bot.onrender.com
+      - key: WEBHOOK_SERVER_HOST
+        value: 0.0.0.0
+      - key: WEBHOOK_SERVER_PORT
+        value: 10000
+      - key: CLICK_MERCHANT_ID
+        value: ""
+      - key: CLICK_SERVICE_ID
+        value: ""
+      - key: CLICK_SECRET_KEY
+        value: ""
+      - key: CLICK_MERCHANT_USER_ID
+        value: ""
+      - key: PAYME_MERCHANT_ID
+        value: ""
+      - key: PAYME_KEY
+        value: ""
+      - key: PAYME_IS_TEST
+        value: "1"
+      - key: PRICE_PER_STAR_UZS
+        value: "220"
+      - key: PREMIUM_PRICE_3M
+        value: "180000"
+      - key: PREMIUM_PRICE_6M
+        value: "320000"
+      - key: PREMIUM_PRICE_12M
+        value: "560000"
+      - key: DB_PATH
+        value: sqlite+aiosqlite:///./stars_bot.db
+      - key: FRAGMENT_SESSION_TOKEN
+        value: ""
